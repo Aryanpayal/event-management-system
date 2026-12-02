@@ -1,0 +1,4 @@
+.root {-fx-background-color:#eef2f7;-fx-font-family:'Segoe UI';-fx-font-size:15px;}
+.button {-fx-background-color:#234b70;-fx-text-fill:white;-fx-padding:10 18;-fx-background-radius:7;}
+.label {-fx-text-fill:#18344c;-fx-font-weight:bold;}
+.text-field,.combo-box,.date-picker {-fx-pref-width:340px;}

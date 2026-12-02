@@ -1,0 +1,6 @@
+CREATE DATABASE IF NOT EXISTS event_management;
+USE event_management;
+CREATE TABLE IF NOT EXISTS users(id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(190) UNIQUE NOT NULL, password_hash VARCHAR(255) NOT NULL, role ENUM('CUSTOMER','ADMIN') NOT NULL DEFAULT 'CUSTOMER');
+CREATE TABLE IF NOT EXISTS services(id INT AUTO_INCREMENT PRIMARY KEY, category VARCHAR(40) NOT NULL, name VARCHAR(100) UNIQUE NOT NULL, price DECIMAL(12,2) NOT NULL);
+CREATE TABLE IF NOT EXISTS bookings(id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, event_name VARCHAR(120) NOT NULL, event_date DATE NOT NULL, venue_id INT NOT NULL, catering_id INT NOT NULL, decor_id INT NOT NULL, studio_id INT NOT NULL, total DECIMAL(12,2) NOT NULL, status ENUM('PENDING','CONFIRMED','CANCELLED') DEFAULT 'PENDING', FOREIGN KEY(user_id) REFERENCES users(id), FOREIGN KEY(venue_id) REFERENCES services(id), FOREIGN KEY(catering_id) REFERENCES services(id), FOREIGN KEY(decor_id) REFERENCES services(id), FOREIGN KEY(studio_id) REFERENCES services(id));
+INSERT IGNORE INTO services(category,name,price) VALUES ('Venue','Garden Hall',25000),('Venue','Grand Ballroom',55000),('Catering','Classic buffet',18000),('Catering','Premium buffet',35000),('Decor','Floral decor',12000),('Decor','Royal theme',24000),('Studio','Photography',10000),('Studio','Photo and video',22000);
